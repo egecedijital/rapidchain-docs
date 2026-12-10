@@ -38,7 +38,19 @@ Add the following Streamable HTTP server entry to your MCP-compatible client (Cl
 }
 ```
 
-**Read + Policy-Controlled Execution (Rapid Wallet Bearer Token):**
+**Read + Policy-Controlled Execution (One-Click Agent Key from Rapid Wallet):**
+
+1. Open `https://wallet.rapidchain.io` -> **Settings** -> **AI Agent / MCP Limits**.
+2. Enable AI Agent Transactions and set your own per-transaction and daily **USDT** limits.
+3. Click **Generate Agent Key** to create a dedicated `rc_agent_...` key (valid only for policy-limited MCP actions; cannot change passwords, view mnemonics, or raise limits).
+
+**Option A — Single-Line URL (easiest for ChatGPT / Claude Web / URL-only clients):**
+
+```text
+https://mcp.rapidchain.io/mcp?key=rc_agent_YOUR_KEY
+```
+
+**Option B — Header Config (Claude Desktop, Cursor, Codex, Antigravity):**
 
 ```json
 {
@@ -46,7 +58,7 @@ Add the following Streamable HTTP server entry to your MCP-compatible client (Cl
     "rapid-chain": {
       "url": "https://mcp.rapidchain.io/mcp",
       "headers": {
-        "Authorization": "Bearer YOUR_RAPID_WALLET_JWT"
+        "Authorization": "Bearer rc_agent_YOUR_KEY"
       }
     }
   }
@@ -137,7 +149,7 @@ Rapid Chain MCP separates **read access** from **signing and execution**:
 
 ### 6. Rapid Wallet & Agent Execution Tools (Bearer Auth Required)
 
-All tools below require `Authorization: Bearer <Rapid Wallet JWT>`. Write operations are validated against both the user policy and the Admin global caps in USDT.
+All tools below require your Rapid Wallet Agent Key (`?key=rc_agent_...` or `Authorization: Bearer rc_agent_...`). Write operations are validated against both the user policy and the Admin global caps in USDT.
 
 | Tool | Description | Key Parameters |
 | :--- | :--- | :--- |
