@@ -1,3 +1,7 @@
+---
+icon: robot
+---
+
 # MCP Server & AI Agent Guide
 
 Rapid Chain provides an official **Model Context Protocol (MCP)** server that enables AI assistants and autonomous agents to query on-chain data, inspect Rapid Explorer, read live DEX and orderbook markets, simulate transactions, and execute policy-controlled Rapid Wallet operations.
