@@ -15,6 +15,7 @@
 ## Developer Resources
 
 * [Network Information](developer-resources/network-information.md)
+* [MCP Server & AI Agent Guide](developer-resources/mcp-server-guide.md)
 * [Deploying Smart Contracts: Solidity & RAda](developer-resources/deploying-smart-contracts-solidity-and-rada.md)
 * [Institutional NFT Standards & Fractionalization Logic](developer-resources/institutional-nft-standards-and-fractionalization-logic.md)
 * [SETBridge & Single-Block Finality Guide](developer-resources/setbridge-and-single-block-finality-guide.md)
