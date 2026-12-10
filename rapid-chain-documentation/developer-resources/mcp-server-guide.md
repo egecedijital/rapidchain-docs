@@ -47,7 +47,7 @@ For AI apps that support MCP OAuth 2.1 (Claude, ChatGPT Connectors, Cursor, VS C
 https://mcp.rapidchain.io/mcp/auth
 ```
 
-Your AI app will automatically open the **Rapid Wallet** sign-in screen, authenticate with PKCE (`S256`), and receive a scoped agent token bound to your USDT spending limits.
+Your AI app will automatically open the **Rapid Wallet** sign-in screen, authenticate with OAuth 2.1 + PKCE (`S256`) + Dynamic Client Registration (`client_secret_post` / `refresh_token`), and receive a scoped agent token bound to your USDT spending limits. Compatible with Gemini, Claude, ChatGPT, Cursor, VS Code, and Antigravity.
 
 **Alternative — One-Click Agent Key from Rapid Wallet:**
 
@@ -153,8 +153,8 @@ Rapid Chain MCP separates **read access** from **signing and execution**:
 | Tool | Description | Key Parameters |
 | :--- | :--- | :--- |
 | `rapidorder_pairs` | Returns active RapidOrder trading pairs, live `RAPID/USDT` price, 24h change, high/low, and volume. | None |
-| `rapidorder_orderbook` | Fetches live orderbook bids and asks for a trading pair. | `pair` (default `RAPID-SETUSD`) |
-| `rapidorder_trades` | Fetches recent executed orderbook trades for a trading pair. | `pair` (default `RAPID-SETUSD`) |
+| `rapidorder_orderbook` | Fetches live orderbook bids and asks for a trading pair. | `pair` (default `RAPID/SETUSD`) |
+| `rapidorder_trades` | Fetches recent executed orderbook trades for a trading pair. | `pair` (default `RAPID/SETUSD`) |
 
 ---
 
@@ -168,8 +168,8 @@ All tools below require your Rapid Wallet Agent Key (`?key=rc_agent_...` or `Aut
 | `wallet_get_my_balances` | Returns live `RAPID` (with approximate USDT value) and `USDT` (`SETUSD`) balances for the authenticated wallet. | None |
 | `wallet_transfer` | Executes a `RAPID`, `USDT` (`SETUSD`), or ERC-20 transfer within active USDT limits. | `to`, `asset` (`RAPID`, `USDT`, `SETUSD`, `ERC20`), `amount`, `tokenAddress` (if `ERC20`), `dryRun` (default `false`) |
 | `wallet_rapidorder_list_orders` | Lists open and recent RapidOrder orders for the authenticated account. | None |
-| `wallet_rapidorder_place_order` | Places a `buy` or `sell` order on RapidOrder within active USDT limits. | `pair` (default `RAPID-SETUSD`), `side` (`buy`/`sell`), `orderType` (`limit`/`market`), `amount`, `price` (for limit), `dryRun` |
+| `wallet_rapidorder_place_order` | Places and funds a `buy` or `sell` order on RapidOrder (handles escrow deposit and confirmation automatically within USDT limits). | `pair` (default `RAPID/SETUSD`), `side` (`buy`/`sell`), `orderType` (`market`/`limit`), `amount` (RAPID) or `quoteAmountUsdt` (USDT), `price` (for limit), `dryRun` |
 | `wallet_rapidorder_cancel_order` | Cancels an open RapidOrder order by ID. | `orderId` |
-| `wallet_rocketpad_action` | Executes a RocketPad `buy` or `sell` action within USDT and slippage limits. | `tokenAddress`, `side` (`buy`/`sell`), `amount`, `maxSlippageBps` (default `200`), `dryRun` |
+| `wallet_rocketpad_action` | Executes a RocketPad `buy` or `sell` trade (auto-selects bonding curve or AMM and enforces USDT & slippage limits). | `tokenId` or `symbol` (e.g. `GRID`) or `tokenAddress`, `side` (`buy`/`sell`), `amount` (USDT for buy, token units for sell; 18 decimals), `maxSlippageBps` (default `200`), `dryRun` |
 | `wallet_rapidswap_execute` | Executes a RapidSwap DEX transaction validated by both the agent limit engine and the RapidSwap contract/selector allowlist. | `to`, `data`, `valueWei` (default `"0"`), `estimatedUsdValue`, `slippageBps` (default `100`), `dryRun` |
 | `wallet_agent_history` | Returns recent agent execution audit logs, statuses (`dry_run`, `submitted`, `executed`, `rejected`), tx hashes, and 24h USDT spend usage. | `limit` (1 to 50, default `20`) |
