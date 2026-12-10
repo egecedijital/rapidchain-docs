@@ -16,7 +16,7 @@ Rapid Chain provides an official **Model Context Protocol (MCP)** server that en
 | **OAuth 2.1 Resource Metadata** | `https://mcp.rapidchain.io/.well-known/oauth-protected-resource` |
 | **Network** | Rapid Chain Mainnet (`Chain ID: 29250`) |
 | **Native Currency** | `RAPID` (18 decimals) |
-| **Stablecoin** | `USDT` (on-chain symbol `SETUSD`, 6 decimals, `0x6934a22c9734211e4Bf45551c48720CF37623Db2`) |
+| **Stablecoin** | `USDT` (on-chain symbol `SETUSD`, 18 decimals, `0x6934a22c9734211e4Bf45551c48720CF37623Db2`) |
 | **Wallet Settings (Agent Limits)** | `https://wallet.rapidchain.io` (Settings -> AI Ajan / MCP Limitleri) |
 
 ---
