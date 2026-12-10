@@ -10,7 +10,8 @@ Rapid Chain provides an official **Model Context Protocol (MCP)** server that en
 
 | Item | Value |
 | :--- | :--- |
-| **MCP Endpoint (Streamable HTTP)** | `https://mcp.rapidchain.io/mcp` |
+| **MCP Endpoint (Read-Only + Key)** | `https://mcp.rapidchain.io/mcp` |
+| **MCP Endpoint (OAuth 2.1 Auto-Login)** | `https://mcp.rapidchain.io/mcp/auth` |
 | **Health Check** | `https://mcp.rapidchain.io/health` |
 | **OAuth 2.1 Resource Metadata** | `https://mcp.rapidchain.io/.well-known/oauth-protected-resource` |
 | **Network** | Rapid Chain Mainnet (`Chain ID: 29250`) |
@@ -38,7 +39,17 @@ Add the following Streamable HTTP server entry to your MCP-compatible client (Cl
 }
 ```
 
-**Read + Policy-Controlled Execution (One-Click Agent Key from Rapid Wallet):**
+**Recommended — OAuth 2.1 Sign-In with Rapid Wallet (Zero Copy-Paste):**
+
+For AI apps that support MCP OAuth 2.1 (Claude, ChatGPT Connectors, Cursor, VS Code, Antigravity), simply add this single URL:
+
+```text
+https://mcp.rapidchain.io/mcp/auth
+```
+
+Your AI app will automatically open the **Rapid Wallet** sign-in screen, authenticate with PKCE (`S256`), and receive a scoped agent token bound to your USDT spending limits.
+
+**Alternative — One-Click Agent Key from Rapid Wallet:**
 
 1. Open `https://wallet.rapidchain.io` -> **Settings** -> **AI Agent / MCP Limits**.
 2. Enable AI Agent Transactions and set your own per-transaction and daily **USDT** limits.
