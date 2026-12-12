@@ -172,4 +172,5 @@ All tools below require your Rapid Wallet Agent Key (`?key=rc_agent_...` or `Aut
 | `wallet_rapidorder_cancel_order` | Cancels an open RapidOrder order by ID. | `orderId` |
 | `wallet_rocketpad_action` | Executes a RocketPad `buy` or `sell` trade (auto-selects bonding curve or AMM and enforces USDT & slippage limits). | `tokenId` or `symbol` (e.g. `GRID`) or `tokenAddress`, `side` (`buy`/`sell`), `amount` (USDT for buy, token units for sell; 18 decimals), `maxSlippageBps` (default `200`), `dryRun` |
 | `wallet_rapidswap_execute` | Executes a RapidSwap DEX transaction validated by both the agent limit engine and the RapidSwap contract/selector allowlist. | `to`, `data`, `valueWei` (default `"0"`), `estimatedUsdValue`, `slippageBps` (default `100`), `dryRun` |
+| `wallet_x402_fetch` | Call an HTTPS x402 (HTTP 402) pay-per-request API and pay automatically in USDT via Permit2 (SSRF-protected, obeys `maxPriceUsdt` & wallet limits). |
 | `wallet_agent_history` | Returns recent agent execution audit logs, statuses (`dry_run`, `submitted`, `executed`, `rejected`), tx hashes, and 24h USDT spend usage. | `limit` (1 to 50, default `20`) |
