@@ -6,6 +6,14 @@ icon: grid-2
 
 The Rapid Chain infrastructure is complete. We bring end-to-end Web3 tools for developers and users together under one roof. With our exchange **RapidSwap** at its heart, the full ecosystem is live at full capacity.
 
+#### Rapid Canton Hub · [canton.rapidchain.io](https://canton.rapidchain.io)
+
+**Institutional compliance, live settlement, and accountability across Canton Network and Rapid Chain EVM.** Rapid Canton Hub connects Rapid Chain EVM (Chain ID `29250`) with Canton Network MainNet in one unified institutional portal:
+
+* **Compliance Passport (`/passport`):** Live ERC-3643 ONCHAINID + `RapidClaimIssuer` verification and RS256 JWKS attestations linking Canton Party IDs and EVM addresses with zero PII on-chain, plus a public verification REST API (`GET /api/passport/verify`).
+* **Rapid Settlement Pay (`/settlement`):** Commercial invoicing, shareable QR payment links (`/pay/:id`), and auditable SHA-256 settlement receipts across Canton MainNet (`CC`, `USDCx`) and Rapid Chain EVM (`USDT`, `RAPID`).
+* **Accountability Portal (`/transparency`):** Real-time Canton Validator & Besu EVM health, 14-day organic DAU telemetry, enforced FAAC / TBAR compliance controls, and verified smart contract registry.
+
 #### RapidSwap · [rapidswap.finance](https://rapidswap.finance)
 
 **The new heart of liquidity on Rapid Chain.** Our next-generation exchange pairs proven, Uniswap-derived AMM infrastructure with built-in charting. Analyse the market instantly without an external tool, join liquidity pools and swap assets at high speed with low fees.

@@ -15,6 +15,7 @@
 ## Developer Resources
 
 * [Network Information](developer-resources/network-information.md)
+* [Rapid Canton Hub (Compliance, Settlement & Accountability)](developer-resources/rapid-canton-hub-guide.md)
 * [MCP Server & AI Agent Guide](developer-resources/mcp-server-guide.md)
 * [x402 HTTP Micropayments](developer-resources/x402-payments-guide.md)
 * [ERC-3643 RWA & ONCHAINID Guide](developer-resources/erc3643-rwa-guide.md)
